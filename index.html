@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DataPulse - Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="is-loading" data-page="overview">
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">P</div>
+          <div>
+            <div class="brand-name">DataPulse</div>
+            <span class="brand-tag">Sales OS</span>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <a class="nav-link" data-page="overview" href="index.html">Overview</a>
+          <a class="nav-link" data-page="analytics" href="analytics.html">Analytics</a>
+          <a class="nav-link" data-page="orders" href="orders.html">Orders</a>
+          <a class="nav-link" data-page="customers" href="customers.html">Customers</a>
+          <a class="nav-link" data-page="settings" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-card">
+          <strong>Upgrade to DataPulse Pro</strong>
+          <p>Unlock AI forecasts, advanced cohort tracking, and proactive inventory alerts.</p>
+          <button class="cta" type="button">Go Pro</button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <button class="icon-button hamburger" id="sidebarToggle" type="button">Menu</button>
+          <div class="page-title">
+            <h1>Sales & Ecommerce Overview</h1>
+            <p>April 12 - May 7, 2026 · Global storefronts</p>
+          </div>
+          <div class="topbar-actions">
+            <div class="pill">Live Revenue</div>
+            <div class="search">
+              <span>Search</span>
+              <input type="text" placeholder="Search orders, customers" />
+            </div>
+            <button class="icon-button" id="themeToggle" type="button">Dark</button>
+            <div class="user-chip">
+              <div class="user-avatar"></div>
+              Operations
+            </div>
+          </div>
+        </header>
+
+        <section class="filters">
+          <div class="filter-group">
+            <button class="filter-chip is-active" type="button">Last 30 days</button>
+            <button class="filter-chip" type="button">Last 90 days</button>
+            <button class="filter-chip" type="button">YTD</button>
+          </div>
+          <div class="filter-group">
+            <select class="filter-select" aria-label="Channel filter">
+              <option>All channels</option>
+              <option>Paid</option>
+              <option>Organic</option>
+              <option>Email</option>
+              <option>Referral</option>
+            </select>
+            <select class="filter-select" aria-label="Region filter">
+              <option>Global</option>
+              <option>North America</option>
+              <option>Europe</option>
+              <option>APAC</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="grid grid-4">
+          <article class="card stat-card" data-animate style="animation-delay: 0.05s">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value skeleton-content">$4.82M</div>
+            <div class="stat-meta skeleton-content">
+              <span class="trend-up">+14.2%</span>
+              <span>vs last month</span>
+            </div>
+            <div class="skeleton-block skeleton-block-lg"></div>
+            <div class="skeleton-block skeleton-block-md"></div>
+          </article>
+          <article class="card stat-card" data-animate style="animation-delay: 0.1s">
+            <div class="stat-label">Gross Margin</div>
+            <div class="stat-value skeleton-content">62.4%</div>
+            <div class="stat-meta skeleton-content">
+              <span class="trend-up">+4.1%</span>
+              <span>pricing lift</span>
+            </div>
+            <div class="skeleton-block skeleton-block-lg"></div>
+            <div class="skeleton-block skeleton-block-md"></div>
+          </article>
+          <article class="card stat-card" data-animate style="animation-delay: 0.15s">
+            <div class="stat-label">Active Orders</div>
+            <div class="stat-value skeleton-content">18,421</div>
+            <div class="stat-meta skeleton-content">
+              <span class="trend-down">-3.8%</span>
+              <span>shipments pending</span>
+            </div>
+            <div class="skeleton-block skeleton-block-lg"></div>
+            <div class="skeleton-block skeleton-block-md"></div>
+          </article>
+          <article class="card stat-card" data-animate style="animation-delay: 0.2s">
+            <div class="stat-label">Avg. Order Value</div>
+            <div class="stat-value skeleton-content">$128.40</div>
+            <div class="stat-meta skeleton-content">
+              <span class="trend-up">+6.9%</span>
+              <span>upsell campaigns</span>
+            </div>
+            <div class="skeleton-block skeleton-block-lg"></div>
+            <div class="skeleton-block skeleton-block-md"></div>
+          </article>
+        </section>
+
+        <section class="grid grid-main">
+          <article class="card">
+            <div class="card-header">
+              <h3>Sales Analytics</h3>
+              <span>Monthly revenue</span>
+            </div>
+            <div class="chart-shell">
+              <canvas id="salesChart" aria-label="Sales analytics"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3>User Activity</h3>
+              <span>Sessions by channel</span>
+            </div>
+            <div class="chart-shell">
+              <canvas id="activityChart" aria-label="User activity"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h3>Conversion Funnel</h3>
+              <span>30 day snapshot</span>
+            </div>
+            <div class="funnel">
+              <div class="funnel-row">
+                <div>
+                  <strong>Visits</strong>
+                  <span>1.24M</span>
+                </div>
+                <div class="funnel-bar" style="--value: 100%"></div>
+              </div>
+              <div class="funnel-row">
+                <div>
+                  <strong>Add to cart</strong>
+                  <span>184k · 14.8%</span>
+                </div>
+                <div class="funnel-bar" style="--value: 72%"></div>
+              </div>
+              <div class="funnel-row">
+                <div>
+                  <strong>Checkout</strong>
+                  <span>88k · 7.1%</span>
+                </div>
+                <div class="funnel-bar" style="--value: 46%"></div>
+              </div>
+              <div class="funnel-row">
+                <div>
+                  <strong>Paid</strong>
+                  <span>62k · 5.0%</span>
+                </div>
+                <div class="funnel-bar" style="--value: 34%"></div>
+              </div>
+            </div>
+            <div class="metric-strip">
+              <div>
+                <strong>Conversion</strong>
+                <span>5.0%</span>
+              </div>
+              <div>
+                <strong>Cart abandonment</strong>
+                <span>32.4%</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Marketing Efficiency</h3>
+              <span>Paid + lifecycle</span>
+            </div>
+            <div class="metric-list">
+              <div class="metric-row">
+                <div>
+                  <strong>CAC</strong>
+                  <span>Avg paid acquisition cost</span>
+                </div>
+                <span class="trend-up">$38.20</span>
+              </div>
+              <div class="metric-row">
+                <div>
+                  <strong>ROAS</strong>
+                  <span>Revenue / ad spend</span>
+                </div>
+                <span class="trend-up">4.6x</span>
+              </div>
+              <div class="metric-row">
+                <div>
+                  <strong>Ad Spend</strong>
+                  <span>Last 30 days</span>
+                </div>
+                <span>$412k</span>
+              </div>
+              <div class="metric-row">
+                <div>
+                  <strong>Email Revenue</strong>
+                  <span>Lifecycle contribution</span>
+                </div>
+                <span class="trend-up">$620k</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Top Products</h3>
+              <span>Revenue leaders</span>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Units</th>
+                  <th>Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="productsBody"></tbody>
+            </table>
+          </article>
+        </section>
+
+        <section class="grid grid-bottom">
+          <article class="card">
+            <div class="card-header">
+              <h3>Recent Transactions</h3>
+              <span>Last 24 hours</span>
+            </div>
+            <div class="table-skeleton">
+              <div class="skeleton-block"></div>
+              <div class="skeleton-block"></div>
+              <div class="skeleton-block"></div>
+              <div class="skeleton-block"></div>
+            </div>
+            <table class="table skeleton-content">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Order</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Channel</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsBody"></tbody>
+            </table>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3>Top Customers</h3>
+              <span>Enterprise segment</span>
+            </div>
+            <div class="customer-list">
+              <div class="customer-row">
+                <div class="customer-meta">
+                  <div class="customer-avatar"></div>
+                  <div>
+                    <strong>Nova Atelier</strong>
+                    <span>$320k revenue</span>
+                  </div>
+                </div>
+                <span class="trend-up">+18%</span>
+              </div>
+              <div class="customer-row">
+                <div class="customer-meta">
+                  <div class="customer-avatar"></div>
+                  <div>
+                    <strong>Arc & Co.</strong>
+                    <span>$268k revenue</span>
+                  </div>
+                </div>
+                <span class="trend-up">+12%</span>
+              </div>
+              <div class="customer-row">
+                <div class="customer-meta">
+                  <div class="customer-avatar"></div>
+                  <div>
+                    <strong>Studio Lume</strong>
+                    <span>$194k revenue</span>
+                  </div>
+                </div>
+                <span class="trend-up">+9%</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+    <div class="page-overlay" id="pageOverlay"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
